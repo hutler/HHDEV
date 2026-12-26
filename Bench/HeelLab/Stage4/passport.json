@@ -1,0 +1,25 @@
+{
+  "protocol": "0.1",
+  "engine": "5.8.4",
+  "cl": 58902052,
+  "target": "HeelLabEditor Win64 Development",
+  "os": "Майкрософт Windows 11 Pro 10.0.26300",
+  "cpu": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+  "gpu": [
+    "NVIDIA GeForce RTX 4070",
+    "AMD Radeon(TM) 610M"
+  ],
+  "ram_GiB": 63.22,
+  "scene": "/Engine/Maps/Entry",
+  "measurement": "NullRHI",
+  "capture": "D3D12 1440x720",
+  "timing": "UE game thread, 60 Hz, 600 warmup, 3 x 3600 samples per group, interleaved",
+  "counter": "GGameThreadMallocHook 0/1",
+  "rigRevision": "limits.csv",
+  "sceneRevision": "HeelLab.Course.4",
+  "test": "T01-T16",
+  "quality": "L0/L1/L2",
+  "source": "inputs.csv",
+  "clock": "FPlatformTime::Seconds",
+  "catalog": "catalog.tsv"
+}

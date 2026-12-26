@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HHDEV · Калибровка</title>
+<style>
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;color:#182a36;background:#edf1f3;font:14px/1.45 "Segoe UI",sans-serif}header,nav,.row,.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{background:#152c39;color:white;padding:18px 3vw}header b{font-size:21px;letter-spacing:1px}header b span{color:#5ce0bd}
+button,select,input,.upload{color:inherit;border:1px solid #c9d5dc;background:white;border-radius:6px;padding:8px 10px;font:inherit;min-width:0}
+button,.upload,select{cursor:pointer}button:disabled{opacity:.42;cursor:default}button:hover,.upload:hover{border-color:#0a9178}
+header button,.upload{background:#294551;border-color:#56727c;color:white}
+#export{color:#142d37;background:#60e1bf;font-weight:650}main{display:grid;grid-template-columns:270px minmax(380px,1fr) 310px;gap:16px;margin:20px auto;padding:0 2vw;max-width:1760px}
+section,aside{background:white;border:1px solid #d6e0e5;border-radius:12px;padding:18px;min-width:0}
+h2{font-size:17px;margin:0 0 16px}h3{font-size:13px;font-weight:600;margin:18px 0 8px}label:not(.upload){color:#465e6c;display:block;margin:10px 0 5px}
+label input:not([type=checkbox]),label select{display:block;width:100%;margin-top:5px;color:#142d37}
+.row>*{flex:1}.spacer{flex:1}small{color:#56717e;font-size:12px}nav button.active{background:#183c4d;color:white}nav{gap:4px}
+#stage{width:100%;touch-action:none;background:#f1f6f7;border-radius:8px;margin:14px 0 8px}
+#stage g[data-id]{cursor:grab}svg text{font:12px "Segoe UI";font-weight:600;user-select:none;pointer-events:none}
+input[type=range]{width:100%;accent-color:#147d70}input[type=checkbox]{accent-color:#147d70;vertical-align:middle}
+table{width:100%;font-size:13px;border-collapse:collapse;text-align:center}td,th{padding:4px 2px}td input{width:100%;padding:6px 3px;text-align:right}th{font-size:12px;color:#526c78}
+#message{background:#def6ec;color:#12634e;padding:12px;border-radius:6px;margin:16px 0 8px;overflow-wrap:anywhere}
+#message.bad{background:#fff0dd;color:#933d19}#masks{display:grid;grid-template-columns:1fr 1fr}#masks label{margin:3px 0}
+#metrics{display:flex;justify-content:space-around;gap:8px;padding:12px 0;border-block:1px solid #dce5e9;margin-top:12px}
+#metrics strong{display:block;font-size:18px}#legend{margin-top:13px}#legend small{display:block}
+@media(max-width:1000px){main{grid-template-columns:1fr 1fr}section{grid-column:1/-1;grid-row:1}}@media(max-width:560px){main{display:block}main>*{margin-bottom:12px}}
+</style></head>
+<body>
+<header><b>HH<span>DEV</span></b><span>Калибровка обуви</span><span class="spacer"></span>
+<label class="upload">Открыть профиль<input type="file" id="open" accept=".json" hidden></label>
+<label class="upload">Импорт геометрии<input type="file" id="importMesh" accept=".json" hidden></label>
+<button id="export">Экспорт JSON</button></header>
+<main><aside>
+<h2>Посадка</h2>
+<label>Риг<select id="rig"></select></label><label>Модель<select id="model"></select></label>
+<label>Идентификатор профиля<input id="name"></label>
+<div class="row"><label>Ревизия<input type="number" id="rev" min="1"></label><button id="next">Версия +1</button></div>
+<label>Подошва<select id="sole"><option value="rigid">Жёсткая</option><option value="flexible">Гибкая</option></select></label>
+<label><input type="checkbox" id="digits"> Нужны кости пальцев</label>
+<div class="row"><label>Сзади, мм<input type="number" id="rear" min="0"></label><label>Спереди, мм<input type="number" id="front" min="0"></label></div>
+<label>Длина опоры, мм<input type="number" id="run" min="1"></label>
+<label>Вес осанки<input type="number" id="style" min="0" max="1" step=".05"></label>
+<label>Звук<input id="sound"></label>
+</aside>
+<section><div class="toolbar"><h2 style="margin:0">Контрольная поза</h2><span class="spacer"></span>
+<nav><button data-view="side" class="active">Сбоку</button><button data-view="front">Спереди</button><button data-view="bottom">Снизу</button></nav></div>
+<svg id="stage" viewBox="0 0 600 490" aria-label="Сечения модели и опорные маркеры"></svg>
+<small>Перетащите точку или задайте её координаты справа. Шаг сетки 20 мм. Проекция показывает сечения модели.</small>
+<div id="metrics"></div>
+<div class="row"><label>Движение<select id="clip"><option>Стойка</option><option>Перекат</option><option>Перенос стопы</option></select></label><button id="play">Воспроизвести</button></div>
+<input type="range" min="0" max="1000" value="0" id="time" aria-label="Положение в клипе">
+<div id="legend"></div>
+<div id="message" role="status"></div>
+<button id="verify" hidden>Подтвердить повторную проверку</button>
+<button id="mesh">Выгрузить сечения</button>
+</section>
+<aside><h2>Разметка в мм</h2>
+<label><input type="checkbox" id="symmetric"> Зеркальная пара</label>
+<nav><button data-side="left" class="active">Левая</button><button data-side="right">Правая</button></nav>
+<div class="row"><label>Стопа, °<input type="number" step=".1" id="pitch"></label><label>Пальцы, °<input type="number" step=".1" id="toe"></label></div>
+<small id="limits"></small>
+<h3>Точки в системе обуви</h3>
+<table><thead><tr><th></th><th>X</th><th>Y</th><th>Z</th></tr></thead><tbody id="marks"></tbody></table>
+<label><input type="checkbox" id="wide"> Боковые точки Bi и Bo</label>
+<h3>Скрыть участки тела</h3><div id="masks"></div>
+<p><small>H — пятка, B — передняя опора, T — носок. Точка A задаёт высоту центра голеностопа. Её X и Y фиксированы.</small></p>
+</aside></main>
+<script src="samples.js"></script><script src="editor.js"></script>
+</body></html>

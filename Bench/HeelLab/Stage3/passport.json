@@ -1,0 +1,321 @@
+{
+  "protocol": "0.1",
+  "engine": "5.8.4",
+  "cl": 58902052,
+  "target": "HeelLabEditor Win64 Development",
+  "os": "Майкрософт Windows 11 Pro 10.0.26300",
+  "cpu": "AMD Ryzen 9 7845HX with Radeon Graphics        ",
+  "gpu": [
+    "NVIDIA GeForce RTX 4070",
+    "AMD Radeon(TM) 610M"
+  ],
+  "ram_GiB": 63.22,
+  "scene": "/Engine/Maps/Entry",
+  "measurement": "NullRHI",
+  "character": "Q65",
+  "rig": "test.human@1",
+  "level": "L0",
+  "initialPose": [
+    {
+      "bone": 0,
+      "p_mm": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "q_xyzw": [
+        -0.0,
+        0.0,
+        0.707106781187,
+        0.707106781187
+      ]
+    },
+    {
+      "bone": 1,
+      "p_mm": [
+        23.7946248055,
+        -0.0,
+        970.6458954543
+      ],
+      "q_xyzw": [
+        -0.484035984748,
+        0.515469849234,
+        -0.515469849234,
+        -0.484035984748
+      ]
+    },
+    {
+      "bone": 2,
+      "p_mm": [
+        26.5044710202,
+        111.5458583832,
+        938.4325987167
+      ],
+      "q_xyzw": [
+        0.550546430245,
+        -0.468033505955,
+        0.520122570798,
+        0.455319422817
+      ]
+    },
+    {
+      "bone": 3,
+      "p_mm": [
+        16.9723556006,
+        130.6265324204,
+        481.4096714349
+      ],
+      "q_xyzw": [
+        -0.55498737701,
+        0.462758842067,
+        -0.515754198815,
+        -0.460261742765
+      ]
+    },
+    {
+      "bone": 4,
+      "p_mm": [
+        0.4137514327,
+        146.8444275417,
+        65.0000049773
+      ],
+      "q_xyzw": [
+        0.489772936352,
+        -0.495974105283,
+        0.578049491946,
+        0.424253394291
+      ]
+    },
+    {
+      "bone": 5,
+      "p_mm": [
+        144.0168778586,
+        166.2828063731,
+        22.0000049773
+      ],
+      "q_xyzw": [
+        -0.697028417675,
+        0.004384888603,
+        -0.108750263572,
+        -0.708735167661
+      ]
+    },
+    {
+      "bone": 6,
+      "p_mm": [
+        26.5041079434,
+        -111.5460014343,
+        938.4320550753
+      ],
+      "q_xyzw": [
+        -0.520122570798,
+        -0.455319422817,
+        0.550546430245,
+        -0.468033505955
+      ]
+    },
+    {
+      "bone": 7,
+      "p_mm": [
+        16.9720131877,
+        -130.6266341081,
+        481.4101185365
+      ],
+      "q_xyzw": [
+        0.515754198815,
+        0.460261742765,
+        -0.55498737701,
+        0.462758842067
+      ]
+    },
+    {
+      "bone": 8,
+      "p_mm": [
+        0.4133908448,
+        -146.8445470304,
+        64.9999950227
+      ],
+      "q_xyzw": [
+        -0.578049509883,
+        -0.424253376126,
+        0.489772915181,
+        -0.495974120821
+      ]
+    },
+    {
+      "bone": 9,
+      "p_mm": [
+        144.0165428074,
+        -166.2828538546,
+        21.9999950227
+      ],
+      "q_xyzw": [
+        0.1087502891,
+        0.7087351675,
+        -0.697028413692,
+        0.004384914559
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "id": "barefoot",
+      "revision": 1,
+      "model": "bare@1",
+      "rig": "test.human@1"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "hhdev.flat.20",
+      "revision": 1,
+      "rig": "test.human@1",
+      "model": "shoe.flat@1",
+      "type": "flat",
+      "sole": "flexible",
+      "rearStackMm": 20,
+      "frontStackMm": 20,
+      "horizontalRunMm": 160,
+      "symmetric": true,
+      "left": {
+        "ankleZMm": 85,
+        "footPitchDeg": 0,
+        "toePitchDeg": 0,
+        "markers": {
+          "H": [
+            -25,
+            0,
+            0
+          ],
+          "B": [
+            130,
+            0,
+            0
+          ],
+          "T": [
+            195,
+            0,
+            7
+          ],
+          "Bi": [
+            130,
+            -32,
+            0
+          ],
+          "Bo": [
+            130,
+            32,
+            0
+          ]
+        }
+      },
+      "requiresToes": true,
+      "hide": [
+        "toes",
+        "forefoot",
+        "heel"
+      ],
+      "postureWeight": 0,
+      "sound": "flat.rubber"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "hhdev.pump.100",
+      "revision": 3,
+      "rig": "test.human@1",
+      "model": "shoe.pump@2",
+      "type": "stiletto",
+      "sole": "rigid",
+      "rearStackMm": 100,
+      "frontStackMm": 0,
+      "horizontalRunMm": 160,
+      "symmetric": true,
+      "left": {
+        "ankleZMm": 145,
+        "footPitchDeg": 31,
+        "toePitchDeg": -27,
+        "markers": {
+          "H": [
+            -25,
+            0,
+            0
+          ],
+          "B": [
+            130,
+            0,
+            0
+          ],
+          "T": [
+            195,
+            0,
+            7
+          ]
+        }
+      },
+      "requiresToes": true,
+      "hide": [
+        "toes",
+        "forefoot",
+        "heel"
+      ],
+      "postureWeight": 0.25,
+      "sound": "heel.hard"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "hhdev.platform.150",
+      "revision": 1,
+      "rig": "test.human@1",
+      "model": "shoe.platform@1",
+      "type": "platform",
+      "sole": "rigid",
+      "rearStackMm": 150,
+      "frontStackMm": 50,
+      "horizontalRunMm": 160,
+      "symmetric": true,
+      "left": {
+        "ankleZMm": 195,
+        "footPitchDeg": 31,
+        "toePitchDeg": -27,
+        "markers": {
+          "H": [
+            -25,
+            0,
+            0
+          ],
+          "B": [
+            130,
+            0,
+            0
+          ],
+          "T": [
+            195,
+            0,
+            7
+          ]
+        }
+      },
+      "requiresToes": true,
+      "hide": [
+        "toes",
+        "forefoot",
+        "heel"
+      ],
+      "postureWeight": 0.25,
+      "sound": "heel.hard"
+    }
+  ],
+  "story": "frames-{hz}.csv / sequence",
+  "clothing": [
+    32,
+    32
+  ],
+  "style": 0.75,
+  "motion": "Source/HeelLab/Course.cpp / FCourse::Sample",
+  "rates": [
+    30,
+    60,
+    120
+  ],
+  "capture": "D3D12 1440x720",
+  "sceneInputs": "Source/HeelLab/Course.cpp / FCourse::Start"
+}

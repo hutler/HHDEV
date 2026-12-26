@@ -1,0 +1,6 @@
+# Preserve byte hashes for input and regression manifests on Windows.
+* -text
+*.png binary
+*.gif binary
+*.zip binary
+*.pdf binary

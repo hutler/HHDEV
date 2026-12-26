@@ -1,0 +1,16 @@
+file	profile	revision	rig	status	detail
+invalid-01.json		0		FAIL	hhdev.pump.100 | schemaVersion | missing or invalid, expected 1
+invalid-02.json		0		FAIL	hhdev.pump.100 | frontStackMm | missing or invalid, expected >= 0
+invalid-03.json	hhdev.pump.100	3	test.human@1	FAIL	hhdev.pump.100 | model | missing or invalid, expected registered model@revision
+invalid-04.json		0		FAIL	hhdev.pump.100 | left.markers.B | missing or invalid, expected [x,y,z]
+invalid-05.json	hhdev.pump.100	3	test.human@2	FAIL	rig | unknown revision
+invalid-06.json	hhdev.pump.100	3	test.human@1	FAIL	hhdev.pump.100 | left.footPitchDeg | missing or invalid, expected -25.0..55.0 deg
+invalid-07.json		0		FAIL	hhdev.pump.100 | hide[0] | missing or invalid, expected known region
+invalid-08.json		0		FAIL	hhdev.pump.100 | symmetric | missing or invalid, expected boolean
+invalid-09.json		0		FAIL	hhdev.pump.100 | right | missing or invalid, expected side object
+invalid-10.json		0		FAIL	hhdev.pump.100 | postureWeight | missing or invalid, expected 0..1
+invalid-11.json		0		FAIL	hhdev.pump.100 | horizontalRunMm | missing or invalid, expected > 0
+invalid-12.json		0		FAIL	hhdev.pump.100 | revision | missing or invalid, expected positive integer
+invalid-13.json		0		FAIL	hhdev.pump.100 | left.markers.H | missing or invalid, expected [x,y,z]
+no-digits.json	hhdev.flat.20.LabB.Fixed.long	1	LabB.Fixed.long@1	FAIL	hhdev.flat.20.LabB.Fixed.long | requiresToes | missing or invalid, expected INCOMPATIBLE_RIG: fixed form, rigid sole and zero toe pitch
+valid-after-errors.json	hhdev.open.LabB.Fixed.long	1	LabB.Fixed.long@1	PASS	

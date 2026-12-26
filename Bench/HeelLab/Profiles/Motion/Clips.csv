@@ -1,0 +1,8 @@
+clip,source,revision,height,foot,toe,style,curves
+WalkRoot,barefoot,1,0,0,0,0,1
+WalkLocked,barefoot,1,0,0,0,0,1
+WalkPump,hhdev.pump.100,3,1,1,1,0,1
+Idle,barefoot,1,0,0,0,0,1
+IdleEstimate,barefoot,1,0,0,0,0,0
+Invalid,missing.profile,1,1,1,1,0,1
+StopTurn,barefoot,1,0,0,0,0,1

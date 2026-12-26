@@ -1,0 +1,14 @@
+case	message	active	frame	before_rev	after_rev	model
+1	hhdev.pump.100 | schemaVersion | missing or invalid, expected 1	hhdev.pump.100	123	3	3	shoe.pump@2
+2	hhdev.pump.100 | frontStackMm | missing or invalid, expected >= 0	hhdev.pump.100	123	3	3	shoe.pump@2
+3	hhdev.pump.100 | model | missing or invalid, expected registered model@revision	hhdev.pump.100	123	3	3	shoe.pump@2
+4	hhdev.pump.100 | left.markers.B | missing or invalid, expected [x,y,z]	hhdev.pump.100	123	3	3	shoe.pump@2
+5	hhdev.pump.100 | rig | missing or invalid, expected test.human@1	hhdev.pump.100	123	3	3	shoe.pump@2
+6	hhdev.pump.100 | left.footPitchDeg | missing or invalid, expected -25.0..55.0 deg	hhdev.pump.100	123	3	3	shoe.pump@2
+7	hhdev.pump.100 | hide[0] | missing or invalid, expected known region	hhdev.pump.100	123	3	3	shoe.pump@2
+8	hhdev.pump.100 | symmetric | missing or invalid, expected boolean	hhdev.pump.100	123	3	3	shoe.pump@2
+9	hhdev.pump.100 | right | missing or invalid, expected side object	hhdev.pump.100	123	3	3	shoe.pump@2
+10	hhdev.pump.100 | postureWeight | missing or invalid, expected 0..1	hhdev.pump.100	123	3	3	shoe.pump@2
+11	hhdev.pump.100 | horizontalRunMm | missing or invalid, expected > 0	hhdev.pump.100	123	3	3	shoe.pump@2
+12	hhdev.pump.100 | revision | missing or invalid, expected positive integer	hhdev.pump.100	123	3	3	shoe.pump@2
+13	hhdev.pump.100 | left.markers.H | missing or invalid, expected [x,y,z]	hhdev.pump.100	123	3	3	shoe.pump@2

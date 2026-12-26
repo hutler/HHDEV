@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "hhdev.extreme.Q65.long",
+  "revision": 1,
+  "rig": "Q65.long@1",
+  "model": "shoe.extreme@1",
+  "type": "extreme",
+  "sole": "rigid",
+  "rearStackMm": 175,
+  "frontStackMm": 0,
+  "horizontalRunMm": 160,
+  "symmetric": true,
+  "left": {
+    "ankleZMm": 220,
+    "footPitchDeg": 55,
+    "toePitchDeg": -51,
+    "markers": {
+      "H": [
+        -25,
+        0,
+        0
+      ],
+      "B": [
+        130,
+        0,
+        0
+      ],
+      "T": [
+        195,
+        0,
+        7
+      ]
+    }
+  },
+  "requiresToes": true,
+  "hide": [
+    "toes",
+    "forefoot",
+    "heel"
+  ],
+  "postureWeight": 0.25,
+  "sound": "heel.hard"
+}

@@ -1,0 +1,16 @@
+UnknownSource Invalid missing.profile
+Floor PASS self ignored, miss, material, stale frame, six rays
+IdleEstimate PASS no curves, stationary fallback, T remains free
+T04 PASS actual worker loads, A -> B -> complete B -> complete A, AlreadyActive, EquipFailed once
+T08 PASS 10 disable/enable cycles, 10 events, 0 lingering targets, weak owner expired before delivery
+T04 PASS frames=1801 root=45000.000000 mm
+T05_root PASS frames=3601 root=90000.000000 mm
+T05_locked PASS frames=3601 root=90000.000000 mm
+T05_baked PASS frames=3601 root=90000.000000 mm
+T06_bare PASS frames=601 root=4500.000000 mm
+T06_flat PASS frames=601 root=4500.000000 mm
+T06_pump PASS frames=601 root=4500.000000 mm
+T06_platform PASS frames=601 root=4500.000000 mm
+T07 PASS frames=241 root=6000.000000 mm
+MVP PASS hz=120 samples=15249 applied=100 loaded_boundaries=80 replay_max_mm=0.000000000
+Replay OK 0.000000000 mm

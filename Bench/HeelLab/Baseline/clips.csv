@@ -1,0 +1,7 @@
+clip,length_s,root_motion_enabled,net_root_mm
+MM_Idle,7.566667,0,0.00000
+Walk/MF_Unarmed_Walk_Fwd,1.500000,1,4500.00000
+Jog/MF_Unarmed_Jog_Fwd,1.766667,1,10606.01807
+Jump/MM_Dash,0.966667,1,8858.07810
+Jump/MM_Jump,0.866667,0,0.00000
+Jump/MM_Land,0.866667,0,0.00000

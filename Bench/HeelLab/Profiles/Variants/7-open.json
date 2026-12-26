@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "hhdev.open.LabB.Fixed.short",
+  "revision": 1,
+  "rig": "LabB.Fixed.short@1",
+  "model": "shoe.open@1",
+  "type": "open",
+  "sole": "rigid",
+  "rearStackMm": 100,
+  "frontStackMm": 0,
+  "horizontalRunMm": 160,
+  "symmetric": true,
+  "left": {
+    "ankleZMm": 150,
+    "footPitchDeg": 31,
+    "toePitchDeg": 0,
+    "markers": {
+      "H": [
+        -25,
+        0,
+        0
+      ],
+      "B": [
+        130,
+        0,
+        0
+      ],
+      "T": [
+        195,
+        0,
+        7
+      ]
+    }
+  },
+  "requiresToes": false,
+  "hide": [],
+  "postureWeight": 0.25,
+  "sound": "heel.hard"
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "hhdev.extreme.LabB.short",
+  "revision": 1,
+  "rig": "LabB.short@1",
+  "model": "shoe.extreme@1",
+  "type": "extreme",
+  "sole": "rigid",
+  "rearStackMm": 160,
+  "frontStackMm": 0,
+  "horizontalRunMm": 160,
+  "symmetric": true,
+  "left": {
+    "ankleZMm": 210,
+    "footPitchDeg": 50,
+    "toePitchDeg": -46,
+    "markers": {
+      "H": [
+        -25,
+        0,
+        0
+      ],
+      "B": [
+        130,
+        0,
+        0
+      ],
+      "T": [
+        195,
+        0,
+        7
+      ]
+    }
+  },
+  "requiresToes": true,
+  "hide": [
+    "toes",
+    "forefoot",
+    "heel"
+  ],
+  "postureWeight": 0.25,
+  "sound": "heel.hard"
+}

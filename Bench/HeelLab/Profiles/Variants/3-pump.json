@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "hhdev.pump.100.LabB.base",
+  "revision": 3,
+  "rig": "LabB.base@1",
+  "model": "shoe.pump@2",
+  "type": "stiletto",
+  "sole": "rigid",
+  "rearStackMm": 100,
+  "frontStackMm": 0,
+  "horizontalRunMm": 160,
+  "symmetric": true,
+  "left": {
+    "ankleZMm": 150,
+    "footPitchDeg": 31,
+    "toePitchDeg": -27,
+    "markers": {
+      "H": [
+        -25,
+        0,
+        0
+      ],
+      "B": [
+        130,
+        0,
+        0
+      ],
+      "T": [
+        195,
+        0,
+        7
+      ]
+    }
+  },
+  "requiresToes": true,
+  "hide": [
+    "toes",
+    "forefoot",
+    "heel"
+  ],
+  "postureWeight": 0.25,
+  "sound": "heel.hard"
+}

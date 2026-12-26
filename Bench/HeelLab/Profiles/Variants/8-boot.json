@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "hhdev.boot.LabB.Fixed.long",
+  "revision": 1,
+  "rig": "LabB.Fixed.long@1",
+  "model": "shoe.boot@1",
+  "type": "boot",
+  "sole": "rigid",
+  "rearStackMm": 100,
+  "frontStackMm": 0,
+  "horizontalRunMm": 160,
+  "symmetric": true,
+  "left": {
+    "ankleZMm": 150,
+    "footPitchDeg": 31,
+    "toePitchDeg": 0,
+    "markers": {
+      "H": [
+        -25,
+        0,
+        0
+      ],
+      "B": [
+        130,
+        0,
+        0
+      ],
+      "T": [
+        195,
+        0,
+        7
+      ]
+    }
+  },
+  "requiresToes": false,
+  "hide": [
+    "toes",
+    "forefoot",
+    "heel",
+    "ankle",
+    "calfLow"
+  ],
+  "postureWeight": 0.25,
+  "sound": "heel.hard"
+}

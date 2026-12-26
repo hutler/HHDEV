@@ -1,0 +1,12 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Description": "HHDEV: reference baseline and Q65 footwear lab",
+  "Plugins": [
+    { "Name":"HHDEV", "Enabled":true },
+    { "Name":"ProceduralMeshComponent", "Enabled":true }
+  ],
+  "Modules": [
+    { "Name": "HeelLab", "Type": "Runtime", "LoadingPhase": "Default" }
+  ]
+}

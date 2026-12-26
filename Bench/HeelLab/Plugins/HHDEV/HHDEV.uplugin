@@ -1,0 +1,10 @@
+{
+    "FileVersion": 3,
+    "Version": 100,
+    "VersionName": "1.0.0",
+    "FriendlyName": "HHDEV Footwear",
+    "Description": "Calibrated footwear, terrain contacts, interactions and animation detail levels",
+    "Category": "Animation",
+    "CanContainContent": false,
+    "Modules": [{"Name":"HHDEVRuntime","Type":"Runtime","LoadingPhase":"Default"}]
+}

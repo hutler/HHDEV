@@ -1,0 +1,10 @@
+variant,rig,ankle_mm,stack_mm,pass_deg,reject_deg,reason,toeTest
+0,test.human@1,220.0,175.0,55.0,56.0,left.footPitchDeg,articulated
+1,Q65.short@1,220.0,175.0,55.0,56.0,left.footPitchDeg,articulated
+2,Q65.long@1,220.0,175.0,55.0,56.0,left.footPitchDeg,articulated
+3,LabB.base@1,210.0,160.0,50.0,51.0,left.footPitchDeg,articulated
+4,LabB.short@1,210.0,160.0,50.0,51.0,left.footPitchDeg,articulated
+5,LabB.long@1,210.0,160.0,50.0,51.0,left.footPitchDeg,articulated
+6,LabB.Fixed.base@1,210.0,160.0,50.0,51.0,left.footPitchDeg,INCOMPATIBLE_RIG
+7,LabB.Fixed.short@1,210.0,160.0,50.0,51.0,left.footPitchDeg,INCOMPATIBLE_RIG
+8,LabB.Fixed.long@1,210.0,160.0,50.0,51.0,left.footPitchDeg,INCOMPATIBLE_RIG
