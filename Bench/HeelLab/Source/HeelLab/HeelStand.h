@@ -19,7 +19,8 @@ class FHeelStand {
     FString Output, Rows, Errors, PumpJson;
     int32 Hz=0, Step=-10, View=0, Focus=-1;
     bool bTest=false,bCapture=false,bDone=false;
-    bool bRange=false;
+    bool bRange=false,bDemo=false;
+    void CaptureDemo(const FString& Name);
     hh::Rig Original;
     TSharedPtr<class FHeelPerf> Perf;
     bool SetGallery();

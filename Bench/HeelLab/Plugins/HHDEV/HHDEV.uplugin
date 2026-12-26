@@ -1,7 +1,7 @@
 {
     "FileVersion": 3,
-    "Version": 100,
-    "VersionName": "1.0.0",
+    "Version": 101,
+    "VersionName": "1.0.1",
     "FriendlyName": "HHDEV Footwear",
     "Description": "Calibrated footwear, terrain contacts, interactions and animation detail levels",
     "Category": "Animation",

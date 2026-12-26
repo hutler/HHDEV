@@ -89,6 +89,11 @@ void FHeelStand::Draw() {
                 if(Mode==0) D={v.x-65-30*Flex,-v.y,Z};
                 else if(Mode==1) D={v.y+Pair,v.x,Z};
                 else D={v.y+Pair,-v.z,v.x-65};
+                if(bDemo && bRange && Step>0) {
+                    const double u=double((Step-1)%150)/150;
+                    const double yaw=(Step<=150?-1:1)*(.5-.5*FMath::Cos(2*PI*u))*63.;
+                    D=D.RotateAngleAxis(yaw,FVector::UpVector);
+                }
                 return D*(Zoom*.1)+FVector(X,0,0);
             };
             int Seam=-1;

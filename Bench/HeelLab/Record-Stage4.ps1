@@ -16,7 +16,8 @@ $matrix=foreach($v in 0..8){
                 for($i=0;$i -lt $n;$i++){
                     $r=$log[$offset+$i]
                     if($r.trial -ne $trial -or [int]$r.start -ne $shoe -or [int]$r.frame -ne $i -or [int]$r.hz -ne $rate -or
-                        $r.error -or [int]$r.probes -gt 10 -or
+                        $r.error -or [int]$r.probes -gt 10 -or !$r.binding_mm -or ![double]::IsFinite([double]$r.binding_mm) -or
+                        [double]$r.binding_mm -lt 0 -or [double]$r.binding_mm -gt .1 -or
                         ($trial -eq 'edge' -and ($r.lockL -ne 1 -or $r.lockR -ne 1)) -or
                         ($r.phase -eq 'air' -and ($r.probes -ne 0 -or $r.events -ne 0))){throw "Matrix $v $trial $shoe $i"}
                 }
@@ -29,7 +30,7 @@ $matrix=foreach($v in 0..8){
                 $expected=@{T09=10;T10=12;T11=3}
                 if($subset.Count -ne $expected[$id]*$rate){throw "Incomplete $v $rate $id $shoe"}
                 $item=[ordered]@{variant=$v;rig=$limit[$v].rig;hz=$rate;test=$id;shoe=@('bare','flat','pump','platform')[$shoe];frames=$subset.Count}
-                foreach($key in 'M1','M2','M3','M6','M7'){
+                foreach($key in 'M1','M2','M3','M6','M7','binding_mm'){
                     $values=[double[]]$subset.$key
                     $max=($values|Measure-Object -Maximum).Maximum
                     $row=$subset[[array]::IndexOf($values,[double]$max)]

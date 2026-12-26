@@ -113,7 +113,7 @@ void FWalkLab::Poll() {
 
 void FWalkLab::Start() {
     Testing=FParse::Param(FCommandLine::Get(),TEXT("HeelMVP"));
-    Film=FParse::Param(FCommandLine::Get(),TEXT("HeelFilm"));
+    Film=Lab.bDemo || FParse::Param(FCommandLine::Get(),TEXT("HeelFilm"));
     if(Testing && (!FParse::Value(FCommandLine::Get(),TEXT("FPS="),Hz) || (Hz!=30 && Hz!=60 && Hz!=120)))
         return Lab.End(TEXT("MVP rate"));
     Path=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Stage2"));
@@ -169,7 +169,8 @@ void FWalkLab::Start() {
     } else {
         Lab.bCapture=Film;
         Lab.Display();
-        Request(2);
+        if(Lab.bDemo)Debug=false;
+        Request(Lab.bDemo?1:2);
     }
 }
 

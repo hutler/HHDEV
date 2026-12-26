@@ -188,6 +188,7 @@ bool FHeelStand::RangeCheck(FString& why) {
                     why=FString::Printf(TEXT("profile %d %d %d %d"),v,n,hz,frame);
                     if(!player.PrepareFrame(f,plan) || !player.CommitFrame(f,plan,g))return false;
                     auto& o=player.visible();auto& p=o.pose;
+                    if(heeltest::bindingError(r,p)>heeltest::MaxBindingMm){why+=TEXT(" leg binding");return false;}
                     if(o.limited || !o.reason.empty()){why+=UTF8_TO_TCHAR(o.reason.c_str());return false;}
                     if(v>=3)ref.binding.publish(p,published);
                     for(int s=0;s<2;++s) {

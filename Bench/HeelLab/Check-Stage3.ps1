@@ -54,7 +54,7 @@ $summary=foreach($hz in 30,60,120) {
             $peak=@{}
             $terrain=$name -in 'up','down','cross','stairs','edge','sequence'
             $floor=if($terrain){5}else{3}
-            $limits=@{M1=$floor;M2=5;M3=.1;M4=10;M6=$floor;M7=0}
+            $limits=@{M1=$floor;M2=5;M3=.1;M4=10;M6=$floor;M7=0;binding_mm=.1}
             foreach($metric in $limits.Keys) {
                 $values=[double[]]$group.$metric
                 $max=($values | Measure-Object -Maximum).Maximum
@@ -64,6 +64,7 @@ $summary=foreach($hz in 30,60,120) {
             }
             for($i=0;$i -lt $count;$i++) {
                 $r=$group[$i]
+                if(!$r.binding_mm -or ![double]::IsFinite([double]$r.binding_mm) -or [double]$r.binding_mm -lt 0){throw "Missing or invalid binding measurement $name $hz $i"}
                 $time=$i/$hz
                 if ($r.trial -ne $name -or [int]$r.start -ne $model -or [int]$r.frame -ne $i -or [int]$r.hz -ne $hz -or
                     [int]$r.probes -gt 10 -or ($r.phase -in 'key','pedal' -and [double]$r.M4 -gt 5)) {throw "Frame $name $hz $model $i"}
@@ -86,7 +87,7 @@ $summary=foreach($hz in 30,60,120) {
             if ($name -eq 'interact' -and ($group[6*$hz].deferred -ne 1 -or $group[6.5*$hz].shoe -ne 3 -or
                 $group[6.5*$hz].applied -ne 1)) {throw 'Pair'}
             $entry=[ordered]@{test=$group[0].test;trial=$name;hz=$hz;start=$model;frames=$count}
-            foreach($key in 'M1','M2','M3','M4','M6','M7') {
+            foreach($key in 'M1','M2','M3','M4','M6','M7','binding_mm') {
                 $entry[$key]=$peak[$key]
                 $entry[$key+'Frame']=$peak[$key+'Frame']
             }

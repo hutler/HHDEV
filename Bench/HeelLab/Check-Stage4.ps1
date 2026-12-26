@@ -91,6 +91,11 @@ $matrix=Import-Csv "$Report/compatibility.csv"
 if($matrix.Count -ne 243 -or ($matrix|Group-Object rig,hz,test,shoe).Count -ne 243 -or
    $matrix.Where({$_.status -ne 'PASS' -or [double]$_.M1 -gt 5 -or [double]$_.M2 -gt 5 -or
     [double]$_.M3 -gt .1 -or [double]$_.M6 -gt 5 -or [int]$_.M7 -ne 0}).Count){throw 'Matrix'}
-if((Import-Csv "$Report/regression.csv").Where({$_.status -eq 'PASS'}).Count -ne 75){throw 'Stage 3 regression'}
+$regression=Import-Csv "$Report/regression.csv"
+if($regression.Count -ne 75 -or $regression.Where({$_.status -ne 'PASS'}).Count){throw 'Stage 3 regression'}
+foreach($row in @($regression)+@($matrix)){
+    if(!$row.binding_mm -or ![double]::IsFinite([double]$row.binding_mm) -or
+        [double]$row.binding_mm -lt 0 -or [double]$row.binding_mm -gt .1){throw "Leg binding $($row.test) $($row.hz)"}
+}
 Write-Output 'HHDEV T15/T16 and matrix OK'
 

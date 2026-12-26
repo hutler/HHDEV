@@ -110,7 +110,7 @@ bool FWalkLab::Observe(const Input& f,const Plan& plan,const Ground& g,int probe
     using namespace hh::motion;
     const auto& out=Visible();
     const int index=Index(out);
-    if(index<0)return false;
+    if(index<0 || heeltest::bindingError(Lab.Rig,out.pose)>heeltest::MaxBindingMm)return false;
     const auto& profile=Lab.Fits[index].profile;
     const double path=(out.pose[Root].p-f.pose[Root].p).size();
     for(int s=0;s<2;++s) {
@@ -259,8 +259,17 @@ void FWalkLab::Inspect() {
         LastReason=UTF8_TO_TCHAR(Visible().reason.c_str());
         if(!LastReason.IsEmpty()){UE_LOG(LogTemp,Warning,TEXT("HHDEV %s"),*LastReason);}
     }
+    if(heeltest::bindingError(Lab.Rig,Visible().pose)>heeltest::MaxBindingMm)
+        return Lab.End(TEXT("Walk leg binding"));
     Lab.Draw();
-    if(Film) {
+    if(Lab.bDemo) {
+        if(Frame>30 && Frame<=570 && Frame%2==0)
+            Lab.CaptureDemo(FString::Printf(TEXT("walk-%03d.png"),(Frame-32)/2));
+        if(Frame==164)Request(2);
+        if(Frame==300)Request(3);
+        if(Frame==436)Request(0);
+        if(Frame>=572 && !FScreenshotRequest::IsScreenshotRequested())return Lab.End(TEXT(""));
+    } else if(Film) {
         if(Frame==28 || Frame==44 || Frame==62 || Frame==84 || Frame==108 || Frame==140) {
             FString name=Path/FString::Printf(TEXT("walk-%03d.png"),Frame);
             FScreenshotRequest::RequestScreenshot(name,false,false,false);

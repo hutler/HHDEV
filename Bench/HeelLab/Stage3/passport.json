@@ -304,18 +304,18 @@
       "sound": "heel.hard"
     }
   ],
-  "story": "frames-{hz}.csv / sequence",
-  "clothing": [
-    32,
-    32
-  ],
-  "style": 0.75,
   "motion": "Source/HeelLab/Course.cpp / FCourse::Sample",
   "rates": [
     30,
     60,
     120
   ],
-  "capture": "D3D12 1440x720",
-  "sceneInputs": "Source/HeelLab/Course.cpp / FCourse::Start"
+  "clothing": [
+    32,
+    32
+  ],
+  "style": 0.75,
+  "sceneInputs": "Source/HeelLab/Course.cpp / FCourse::Start",
+  "story": "frames-{hz}.csv / sequence",
+  "capture": "D3D12 1440x720"
 }

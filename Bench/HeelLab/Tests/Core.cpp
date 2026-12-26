@@ -5,6 +5,40 @@
 #include <cassert>
 #include <cstdio>
 
+static void checkLegBindings(hh::Rig rig) {
+    using namespace hh;
+    using namespace hh::motion;
+    // Non-identity bind axes, independent leg twist, translated hip, and
+    // ankle-only offsets like the steps in the HeelLab course.
+    for(int s=0;s<2;++s) {
+        int h=hip(s);
+        rig.rest[h].q=Q::turn({1,3,2},s?42:-59);
+        rig.rest[h+1].q=Q::turn({2,1,-1},s?-95:76);
+    }
+    assert(validate(rig,rig.id).empty());
+    for(double rise:{0.,180.,250.}) {
+        Pose p=rig.rest;
+        Output out{};
+        for(int s=0;s<2;++s) {
+            int h=hip(s),k=h+1,a=k+1;
+            p[h].p.z-=37;
+            p[a].p=p[a].p+V{s?145.:-105.,20.,rise};
+            const V axis=(rig.rest[a].p-rig.rest[k].p).unit();
+            p[k].q=Q::turn(axis,s?28.:-35.)*p[k].q;
+            Q incoming=p[k].q;
+            V goal=p[a].p;
+            solveLeg(p,rig,s,goal,{},Config{},out);
+            assert((p[a].p-goal).size()<1.e-6);
+            Q twistPreserved=between(axis,p[a].p-p[k].p)*incoming;
+            assert(std::abs((p[k].q*twistPreserved.inverse()).w)>1.-1.e-9);
+        }
+        assert(heeltest::bindingError(rig,p)<1.e-6);
+        Pose corrupt=p;
+        corrupt[KneeR].q=Q::turn({1,0,0},30)*corrupt[KneeR].q;
+        assert(heeltest::bindingError(rig,corrupt)>100);
+    }
+}
+
 int main() {
     using namespace hh;
     assert(estimate(20,20,160)==0 && std::abs(estimate(100,0,160)-32)<.01);
@@ -28,6 +62,7 @@ int main() {
         r.rest[h+2]={{0,y,65},Q::turn({0,0,1},s?90:-90)};
         r.rest[h+3].p={140,y,22};
     }
+    checkLegBindings(r);
     Character a,b;
     assert(a.BindRig(r,r.id).empty() && b.BindRig(r,r.id).empty());
     assert(!a.BindRig(r,"other").empty());

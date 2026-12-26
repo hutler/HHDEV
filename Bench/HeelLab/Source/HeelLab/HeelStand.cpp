@@ -210,10 +210,16 @@ bool FHeelStand::Measure(int Index,double Amount,bool Stance,double Dt) {
     return true;
 }
 
+void FHeelStand::CaptureDemo(const FString& Name) {
+    auto dir=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir()/TEXT("Demo"));
+    IFileManager::Get().MakeDirectory(*dir,true);
+    FScreenshotRequest::RequestScreenshot(dir/Name,false,false,false);
+}
 void FHeelStand::Start(UWorld* InWorld) {
     World=InWorld;
     bTest=FParse::Param(FCommandLine::Get(),TEXT("HeelVerify"));
-    bCapture=FParse::Param(FCommandLine::Get(),TEXT("HeelCapture"));
+    bDemo=FParse::Param(FCommandLine::Get(),TEXT("HeelDemo"));
+    bCapture=bDemo || FParse::Param(FCommandLine::Get(),TEXT("HeelCapture"));
     Output=FPaths::ConvertRelativePathToFull(FPaths::Combine(FPaths::ProjectSavedDir(),TEXT("Stage1")));
     IFileManager::Get().MakeDirectory(*Output,true);
     FString Error;
@@ -262,6 +268,20 @@ void FHeelStand::Tick(float Dt) {
     if(!bTest) {
         if(bCapture) {
             ++Step;
+            if(bDemo && bRange) {
+                if(Step<=0)return;
+                const int k=Step-1;
+                if(k>=450)return End(TEXT(""));
+                if(k%150==0) {
+                    View=(k/150)*3;
+                    if(!SetGallery())return End(TEXT("Gallery"));
+                }
+                const double u=double(k%150)/150;
+                Flex=k>=300?.64*FMath::Square(FMath::Sin(2*PI*u)):0.;
+                Draw();
+                CaptureDemo(FString::Printf(TEXT("gallery-%03d.png"),k));
+                return;
+            }
             if(Step==12) {
                 FString Name=bRange?FString::Printf(TEXT("range-%d.png"),View):FString::Printf(TEXT("view-%d.png"),View);
                 FScreenshotRequest::RequestScreenshot(FPaths::Combine(Output,Name),false,false,false);

@@ -1,12 +1,16 @@
-# HHDEV 1.0
+# HHDEV 1.0.1
 
 **Высокие каблуки для Unreal Engine 5.8.4** · Win64 · C++20 · [MIT](LICENSE)
 
 HHDEV меняет обувь на анимированном персонаже. Профиль пары задаёт посадку, угол стопы и точки опоры. Плагин сохраняет длины костей и корректирует положение ног и таза. Рост меняется визуально, камера и игровые объёмы остаются прежними.
 
-[Скачать версию 1.0.0](https://github.com/hutler/HHDEV/releases/tag/v1.0.0) · [Видео MP4, 1080p](https://github.com/hutler/HHDEV/releases/download/v1.0.0/HHDEV-1.0.0-Demo.mp4) · [Руководство](docs/HHDEV-Integration.md) · [Отчёт испытаний](docs/HHDEV-Stage4.md)
+[Скачать 1.0.1](https://github.com/hutler/HHDEV/releases/tag/v1.0.1) · [Демо, 1080p · 38 с](https://github.com/hutler/HHDEV/releases/download/v1.0.1/HHDEV-1.0.1-Demo.mp4) · [Сравнение 1.0.0 и 1.0.1 · 8,5 с](https://github.com/hutler/HHDEV/releases/download/v1.0.1/HHDEV-1.0.1-Comparison.mp4)
 
-[![Демонстрация HHDEV в HeelLab](docs/HHDEV-Demo.gif)](https://github.com/hutler/HHDEV/releases/download/v1.0.0/HHDEV-1.0.0-Demo.mp4)
+[Изменения 1.0.1 и результаты регрессии](docs/HHDEV-1.0.1.md) · [Руководство](docs/HHDEV-Integration.md) · [Протокол испытаний](docs/HHDEV-TestProtocol.md)
+
+[![Демонстрация HHDEV 1.0.1 в HeelLab](docs/HHDEV-Demo.gif)](https://github.com/hutler/HHDEV/releases/download/v1.0.1/HHDEV-1.0.1-Demo.mp4)
+
+В версии 1.0.1 исправлен излом голени при подъёме по ступеням. В [сравнении](https://github.com/hutler/HHDEV/releases/download/v1.0.1/HHDEV-1.0.1-Comparison.mp4) слева показана версия 1.0.0, справа — 1.0.1. Стоп-кадр соответствует отметке 14,8 с в демо.
 
 ## Как запустить
 

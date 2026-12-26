@@ -135,7 +135,7 @@ bool FCourse::Start(USkeletalMesh& mesh) {
         box=NewObject<UBoxComponent>(actor);box->InitBoxExtent({10,10,12});
         box->SetCollisionEnabled(ECollisionEnabled::NoCollision);box->RegisterComponent();
     }
-    Data=TEXT("test,hz,trial,start,frame,phase,shoe,request,mode,dt,rootX,rootY,rootZ,leftX,leftZ,rightX,rightZ,loadL,loadR,goalX,goalY,goalZ,weight,hipZ,lockL,lockR,localX,localY,probes,M1,M2,M3,M4,M6,M7,events,maskL,maskR,error,residual,applied,deferred,goalId,actualX,actualY,actualZ,limitZ\n");
+    Data=TEXT("test,hz,trial,start,frame,phase,shoe,request,mode,dt,rootX,rootY,rootZ,leftX,leftZ,rightX,rightZ,loadL,loadR,goalX,goalY,goalZ,weight,hipZ,lockL,lockR,localX,localY,probes,M1,M2,M3,M4,M6,M7,events,maskL,maskR,error,residual,applied,deferred,goalId,actualX,actualY,actualZ,limitZ,binding_mm\n");
     Events=TEXT("trial,hz,frame,characterId,frameId,cycleId,side,marker,profileId,surfaceMaterial,x,y,z,intensity,sound\n");
     if(W.Testing && FParse::Param(FCommandLine::Get(),TEXT("HeelMatrix"))) {
         MatrixHeader=Data;Base=W.Lab.Rig;Variant=0;
@@ -356,6 +356,7 @@ bool FCourse::Sample() {
         Plan preview;hh::motion::Ground hits;
         if(!commit(W.Other,other,preview,hits))return false;
         const auto& o=W.Other.visible();
+        requireRule(heeltest::bindingError(r,o.pose)<=heeltest::MaxBindingMm,TEXT("partner binding"));
         requireRule(o.id==f.id && o.interaction.success && o.foot[0].pivot>=0 && o.foot[1].pivot>=0,TEXT("partner"));
         measureArm(o);m.target(o.interaction.hand.point(ctx.action.marker),ctx.action.target());
     }
@@ -363,6 +364,8 @@ bool FCourse::Sample() {
     if(W.Testing && Variant<0)W.RecordFrame(f,W.Hits,request);
     const auto& o=hero.visible();
     auto& p=o.pose;
+    const double binding=heeltest::bindingError(r,p);
+    requireRule(binding<=heeltest::MaxBindingMm,TEXT("leg binding"));
     int model=W.Index(o);
     auto& fit=o.shoe->fit;
     requireRule(probes==(f.flying() || ctx.mode==Mode::Vehicle?0:fit.profile.leg[0].count*2) && probes<=10,TEXT("probe budget"));
@@ -456,13 +459,13 @@ bool FCourse::Sample() {
     if(site==Steps && t>2)requireRule(o.events.empty(),TEXT("swap or restore event"));
     requireRule(m.pass(trial.test==9 || site==Story,pair || ctx.mode==Mode::Seat?10:5),TEXT("metrics"));
     Data+=FString::Printf(TEXT("T%02d,%d,%s,%d,%d,%s,%d,%d,%d,%.8f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%.4f,%d,%d,")
-        TEXT("%.4f,%.4f,%.4f,%.4f,%.4f,%d,%d,%.5f,%.5f,%d,%.8f,%.8f,%.8f,%.8f,%.8f,%d,%d,%u,%u,%s,%.5f,%d,%d,%s,%.4f,%.4f,%.4f,%.3f\n"),
+        TEXT("%.4f,%.4f,%.4f,%.4f,%.4f,%d,%d,%.5f,%.5f,%d,%.8f,%.8f,%.8f,%.8f,%.8f,%d,%d,%u,%u,%s,%.5f,%d,%d,%s,%.4f,%.4f,%.4f,%.3f,%.8f\n"),
         trial.test,Hz,trial.title,start,Frame,*Phase,model,request,int(ctx.mode),f.dt,root.p.x,root.p.y,root.p.z,
         f.pose[AnkleL].p.x,f.pose[AnkleL].p.z,f.pose[AnkleR].p.x,f.pose[AnkleR].p.z,load[0],load[1],
         goal.x,goal.y,goal.z,weight,p[Pelvis].p.z,o.foot[0].pivot,o.foot[1].pivot,local.x,local.y,probes,
         m.m1,m.m2,m.m3,m.m4,m.m6,m.m7,int(o.events.size()),o.hidden[0],o.hidden[1],UTF8_TO_TCHAR(o.reason.c_str()),o.residual,
         int(o.event==Event::EquipApplied),int(o.deferred),UTF8_TO_TCHAR(o.interaction.failed.c_str()),actual.x,actual.y,actual.z,
-        ctx.maxPelvisZ>1.e10?-1.:ctx.maxPelvisZ);
+        ctx.maxPelvisZ>1.e10?-1.:ctx.maxPelvisZ,binding);
     return Failure.IsEmpty();
 }
 
@@ -478,14 +481,23 @@ void FCourse::Tick(float dt) {
     if(W.Testing && std::abs(dt-1./Hz)>1.e-6)return W.Lab.End(TEXT("Course frequency"));
     if(W.Film && !W.Testing) {
         if(FScreenshotRequest::IsScreenshotRequested())return;
-        if(Shots==3)return W.Lab.End(TEXT(""));
-        Run=13;W.Lab.View=Shots;
+        if(W.Lab.bDemo) {
+            if(Run>=20)return W.Lab.End(TEXT(""));
+            if(Run<10)Run=10; // Stairs, edge and jump, all starting in pumps.
+            if(Run==11)Run=13;
+            if(Run==14)Run=19;
+            W.Lab.View=0;
+        } else {
+            if(Shots==3)return W.Lab.End(TEXT(""));
+            Run=13;W.Lab.View=Shots;
+        }
     }
     for(int i=0;i<(W.Testing?25:1);++i) {
         if(!Sample())return W.Lab.End(FString::Printf(TEXT("Course variant %d run %d frame %d %s %s"),Variant,Run,Frame,*Failure,*Data.Right(310)));
         if(!W.Testing) {
             W.Lab.Draw();
-            if(W.Film && Frame%20==15)
+            if(W.Lab.bDemo)W.Lab.CaptureDemo(FString::Printf(TEXT("edge-%03d.png"),Shots++));
+            else if(W.Film && Frame%20==15)
                 FScreenshotRequest::RequestScreenshot(W.Path/FString::Printf(TEXT("edge-%d.png"),Shots++),false,false,false);
         }
         if(++Frame==Hz*Trials[index(Run)].seconds) {

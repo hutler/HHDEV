@@ -13,13 +13,13 @@
   "scene": "/Engine/Maps/Entry",
   "measurement": "NullRHI",
   "capture": "D3D12 1440x720",
-  "timing": "UE game thread, 60 Hz, 600 warmup, 3 x 3600 samples per group, interleaved",
-  "counter": "GGameThreadMallocHook 0/1",
-  "rigRevision": "limits.csv",
-  "sceneRevision": "HeelLab.Course.4",
-  "test": "T01-T16",
   "quality": "L0/L1/L2",
-  "source": "inputs.csv",
+  "catalog": "catalog.tsv",
   "clock": "FPlatformTime::Seconds",
-  "catalog": "catalog.tsv"
+  "rigRevision": "limits.csv",
+  "timing": "UE game thread, 60 Hz, 600 warmup, 3 x 3600 samples per group, interleaved",
+  "test": "T01-T16",
+  "source": "inputs.csv",
+  "counter": "GGameThreadMallocHook 0/1",
+  "sceneRevision": "HeelLab.Course.4"
 }

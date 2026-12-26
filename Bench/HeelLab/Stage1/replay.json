@@ -312,12 +312,12 @@
     }
   ],
   "surface": {
+    "id": "plane",
     "normal": [
       0,
       0,
       1
     ],
-    "id": "plane",
     "origin_mm": [
       0,
       0,

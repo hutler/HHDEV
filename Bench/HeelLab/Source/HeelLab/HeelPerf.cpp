@@ -1,4 +1,5 @@
 #include "HeelPerf.h"
+#include "HeelMetrics.h"
 #include "HHFloor.h"
 #include "Engine/World.h"
 #include "Components/BoxComponent.h"
@@ -101,6 +102,7 @@ bool FHeelPerf::Transition(FString& log) {
         }
         if(!driver.advance(f,1,probe))return false;
         auto& o=driver.player.visible();
+        if(heeltest::bindingError(Rig,driver.pose())>heeltest::MaxBindingMm)return false;
         int rays=driver.probes;
         auto level=f.level();
         events+=int(o.events.size());

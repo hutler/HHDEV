@@ -6,6 +6,19 @@
 // Test observer: only sees sampled points and independent ground truth.
 namespace heeltest {
 using hh::V;
+// Length alone misses a rotated attachment. Reconstruct the child from the
+// parent's published transform and its bind-space socket, independently of IK.
+inline constexpr double MaxBindingMm=0.1;
+inline double bindingError(const hh::Rig& rig,const hh::Pose& pose) {
+    double peak=0;
+    for(int s=0;s<2;++s)for(int j=hh::hip(s);j<hh::hip(s)+2;++j) {
+        const auto local=rig.rest[j].local(rig.rest[j+1].p);
+        const auto error=pose[j].point(local)-pose[j+1].p;
+        if(!pose[j].q.valid() || !error.finite())return INFINITY;
+        peak=std::max(peak,error.size());
+    }
+    return peak;
+}
 struct Observation {
     double m1=0,m2=0,m3=0,m4=0,m5=0,m6=0;
     int m7=0;

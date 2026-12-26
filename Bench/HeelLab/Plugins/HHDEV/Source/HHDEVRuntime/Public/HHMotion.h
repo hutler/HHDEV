@@ -236,8 +236,16 @@ inline void solveLeg(Pose& p,const Rig& r,int s,V goal,const Q& heading,const Co
     double along=(length*length+u*u-v*v)/(2*length);
     V joint=p[h].p+dir*along+axis.unit()*std::sqrt(std::max(0.,u*u-along*along));
     V ankle=p[h].p+dir*length;
-    p[h].q=between(knee,joint-p[h].p)*p[h].q;
-    p[k].q=between(p[a].p-p[k].p,ankle-joint)*p[k].q;
+    // Targets may already have moved independently of their bones (stairs,
+    // pelvis offsets). Swing the actual bind axis in the incoming orientation
+    // onto the solved segment. The shortest arc preserves the incoming twist.
+    auto aim=[&](int bone,V solved) {
+        const V axis=r.rest[bone].local(r.rest[bone+1].p);
+        Q& rotation=p[bone].q;
+        rotation=between(rotation.apply(axis),solved)*rotation;
+    };
+    aim(h,joint-p[h].p);
+    aim(k,ankle-joint);
     p[k].p=joint;
     p[a+1].p=p[a+1].p+(ankle-p[a].p);
     p[a].p=ankle;
